@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><RootNamespace>PersonTests</RootNamespace><OptionStrict>On</OptionStrict></PropertyGroup>
+  <ItemGroup><Compile Include="../MyPersonClass/Person.vb" Link="Person.vb" /></ItemGroup>
+</Project>
