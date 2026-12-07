@@ -1,0 +1,54 @@
+$ cmake -S /mnt/data/work_labs/Labs_4_7/Lab05_CMake/Hello -B /mnt/data/work_labs/build/hello
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/work_labs/build/hello
+
+$ cmake --build /mnt/data/work_labs/build/hello
+[ 50%] Building CXX object CMakeFiles/test_cmake.dir/main.cpp.o
+[100%] Linking CXX executable test_cmake
+[100%] Built target test_cmake
+
+$ /mnt/data/work_labs/build/hello/test_cmake
+Hello world!
+
+$ cmake -S /mnt/data/work_labs/Labs_4_7/Lab05_CMake/Complex -B /mnt/data/work_labs/build/complex
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /mnt/data/work_labs/build/complex
+
+$ cmake --build /mnt/data/work_labs/build/complex
+[ 25%] Building CXX object complex_lib/CMakeFiles/complex_lib.dir/complex.cpp.o
+[ 50%] Linking CXX static library libcomplex_lib.a
+[ 50%] Built target complex_lib
+[ 75%] Building CXX object complex_app/CMakeFiles/complex_app.dir/main.cpp.o
+[100%] Linking CXX executable complex_app
+[100%] Built target complex_app
+
+$ /mnt/data/work_labs/build/complex/complex_app/complex_app
+Add: 4 - 2i
+Subtract: 2 + 6i
+Multiply: 11 - 10i
+Divide: -0.294118 + 0.823529i
+All 5 checks passed
+
+$ ctest --test-dir /mnt/data/work_labs/build/complex --output-on-failure
+Internal ctest changing into directory: /mnt/data/work_labs/build/complex
+Test project /mnt/data/work_labs/build/complex
+    Start 1: complex_operations
+1/1 Test #1: complex_operations ...............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.15)
+project(FaceDetection LANGUAGES CXX)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs objdetect highgui)
+add_executable(face_detection main.cpp)
+target_include_directories(face_detection PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(face_detection PRIVATE ${OpenCV_LIBS})
